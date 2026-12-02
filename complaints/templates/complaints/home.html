@@ -1,0 +1,105 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusFix - Home</title>
+
+    <link rel="stylesheet" href="{% static 'complaints/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        {% if user.is_authenticated %}
+
+            <a href="/complaint/">Submit Complaint</a>
+
+            <a href="/complaints/">View Complaints</a>
+
+            {% if user.profile.role != "Student" %}
+                <a href="/dashboard/">Dashboard</a>
+            {% endif %}
+
+            <a href="/logout/">Logout</a>
+
+        {% else %}
+
+            <a href="/complaint/">Submit Complaint</a>
+
+            <a href="/complaints/">View Complaints</a>
+
+            <a href="/login/">Login</a>
+
+        {% endif %}
+
+    </nav>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Welcome to CampusFix</h1>
+
+            <p>
+                CampusFix is a campus maintenance and complaint
+                management system.
+            </p>
+
+            {% if user.is_authenticated %}
+
+                <p>
+                    Welcome, <strong>{{ user.username }}</strong>!
+                </p>
+
+                <p>
+                    Your role:
+                    <strong>{{ user.profile.role }}</strong>
+                </p>
+
+                <br>
+
+                <a href="/complaint/">
+                    <button type="button">
+                        Submit a Complaint
+                    </button>
+                </a>
+
+                <a href="/complaints/">
+                    <button type="button">
+                        Track Complaints
+                    </button>
+                </a>
+
+            {% else %}
+
+                <p>
+                    Please login to submit and track complaints.
+                </p>
+
+                <br>
+
+                <a href="/login/">
+                    <button type="button">
+                        Login
+                    </button>
+                </a>
+
+                <a href="/signup/">
+                    <button type="button">
+                        Create Account
+                    </button>
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

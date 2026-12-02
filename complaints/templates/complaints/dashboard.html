@@ -1,0 +1,295 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - CampusFix</title>
+
+    <link rel="stylesheet" href="{% static 'complaints/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+
+        <a href="/">Home</a>
+        <a href="/complaint/">Submit Complaint</a>
+        <a href="/complaints/">View Complaints</a>
+
+        {% if user.is_authenticated %}
+
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/logout/">Logout</a>
+
+        {% else %}
+
+            <a href="/login/">Login</a>
+
+        {% endif %}
+
+    </nav>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>CampusFix Dashboard</h1>
+
+            <p>
+                Welcome,
+                <strong>{{ user.username }}</strong>
+            </p>
+
+            <p>
+                Role:
+                <strong>{{ user.profile.role }}</strong>
+            </p>
+
+        </div>
+
+
+        <!-- Complaint Statistics -->
+
+        <div class="card">
+
+            <h2>Complaint Overview</h2>
+
+            <p>
+                <strong>Total Complaints:</strong>
+                {{ total_complaints }}
+            </p>
+
+            <p>
+                <strong>Pending:</strong>
+                {{ pending_complaints }}
+            </p>
+
+            <p>
+                <strong>In Progress:</strong>
+                {{ in_progress_complaints }}
+            </p>
+
+            <p>
+                <strong>Resolved:</strong>
+                {{ resolved_complaints }}
+            </p>
+
+        </div>
+
+
+        <!-- Priority Statistics -->
+
+        <div class="card">
+
+            <h2>Priority Overview</h2>
+
+            <p>
+                <strong>Low:</strong>
+                {{ low_priority }}
+            </p>
+
+            <p>
+                <strong>Normal:</strong>
+                {{ normal_priority }}
+            </p>
+
+            <p>
+                <strong>High:</strong>
+                {{ high_priority }}
+            </p>
+
+            <p>
+                <strong>Urgent:</strong>
+                {{ urgent_priority }}
+            </p>
+
+        </div>
+
+
+        <!-- Filters -->
+
+        <div class="card">
+
+            <h2>Filter Complaints</h2>
+
+            <form method="GET">
+
+                <label>
+                    <strong>Status</strong>
+                </label>
+
+                <select name="status">
+
+                    <option value="">
+                        All Statuses
+                    </option>
+
+                    <option
+                        value="Pending"
+                        {% if selected_status == "Pending" %}selected{% endif %}
+                    >
+                        Pending
+                    </option>
+
+                    <option
+                        value="Assigned"
+                        {% if selected_status == "Assigned" %}selected{% endif %}
+                    >
+                        Assigned
+                    </option>
+
+                    <option
+                        value="In Progress"
+                        {% if selected_status == "In Progress" %}selected{% endif %}
+                    >
+                        In Progress
+                    </option>
+
+                    <option
+                        value="Resolved"
+                        {% if selected_status == "Resolved" %}selected{% endif %}
+                    >
+                        Resolved
+                    </option>
+
+                    <option
+                        value="Closed"
+                        {% if selected_status == "Closed" %}selected{% endif %}
+                    >
+                        Closed
+                    </option>
+
+                </select>
+
+                <br><br>
+
+
+                <label>
+                    <strong>Priority</strong>
+                </label>
+
+                <select name="priority">
+
+                    <option value="">
+                        All Priorities
+                    </option>
+
+                    <option
+                        value="Low"
+                        {% if selected_priority == "Low" %}selected{% endif %}
+                    >
+                        Low
+                    </option>
+
+                    <option
+                        value="Normal"
+                        {% if selected_priority == "Normal" %}selected{% endif %}
+                    >
+                        Normal
+                    </option>
+
+                    <option
+                        value="High"
+                        {% if selected_priority == "High" %}selected{% endif %}
+                    >
+                        High
+                    </option>
+
+                    <option
+                        value="Urgent"
+                        {% if selected_priority == "Urgent" %}selected{% endif %}
+                    >
+                        Urgent
+                    </option>
+
+                </select>
+
+                <br><br>
+
+                <button type="submit">
+                    Apply Filters
+                </button>
+
+                <a href="{% url 'dashboard' %}">
+                    <button type="button">
+                        Clear Filters
+                    </button>
+                </a>
+
+            </form>
+
+        </div>
+
+
+        <!-- Recent Complaints -->
+
+        <div class="card">
+
+            <h2>Recent Complaints</h2>
+
+            {% if recent_complaints %}
+
+                {% for complaint in recent_complaints %}
+
+                    <div class="card">
+
+                        <h3>
+                            CF-{{ complaint.id|stringformat:"05d" }}
+                        </h3>
+
+                        <p>
+                            <strong>Title:</strong>
+                            {{ complaint.title }}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            {{ complaint.location }}
+                        </p>
+
+                        <p>
+                            <strong>Priority:</strong>
+                            {{ complaint.priority }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ complaint.status }}
+                        </p>
+
+                        <p>
+                            <strong>Assigned Staff:</strong>
+
+                            {% if complaint.assigned_staff %}
+                                {{ complaint.assigned_staff }}
+                            {% else %}
+                                Not Assigned
+                            {% endif %}
+
+                        </p>
+
+                        <a href="{% url 'complaint_detail' complaint.id %}">
+                            <button type="button">
+                                View Complaint
+                            </button>
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    No complaints found.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

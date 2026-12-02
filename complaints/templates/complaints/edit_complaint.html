@@ -1,0 +1,164 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Complaint - CampusFix</title>
+
+    <link rel="stylesheet" href="{% static 'complaints/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/complaint/">Submit Complaint</a>
+        <a href="/complaints/">View Complaints</a>
+        <a href="/dashboard/">Dashboard</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Edit Complaint</h1>
+
+            <p>
+                <strong>Complaint ID:</strong>
+                CF-{{ complaint.id|stringformat:"05d" }}
+            </p>
+
+            <p>
+                <strong>Title:</strong>
+                {{ complaint.title }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ complaint.location }}
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <label>
+                    <strong>Priority</strong>
+                </label>
+
+                <select name="priority">
+
+                    <option value="Low"
+                        {% if complaint.priority == "Low" %}selected{% endif %}>
+                        Low
+                    </option>
+
+                    <option value="Normal"
+                        {% if complaint.priority == "Normal" %}selected{% endif %}>
+                        Normal
+                    </option>
+
+                    <option value="High"
+                        {% if complaint.priority == "High" %}selected{% endif %}>
+                        High
+                    </option>
+
+                    <option value="Urgent"
+                        {% if complaint.priority == "Urgent" %}selected{% endif %}>
+                        Urgent
+                    </option>
+
+                </select>
+
+                <br><br>
+
+                <label>
+                    <strong>Status</strong>
+                </label>
+
+                <select name="status">
+
+                    <option value="Pending"
+                        {% if complaint.status == "Pending" %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="Assigned"
+                        {% if complaint.status == "Assigned" %}selected{% endif %}>
+                        Assigned
+                    </option>
+
+                    <option value="In Progress"
+                        {% if complaint.status == "In Progress" %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="Resolved"
+                        {% if complaint.status == "Resolved" %}selected{% endif %}>
+                        Resolved
+                    </option>
+
+                    <option value="Closed"
+                        {% if complaint.status == "Closed" %}selected{% endif %}>
+                        Closed
+                    </option>
+
+                </select>
+
+                <br><br>
+
+                <label>
+                    <strong>Assigned Staff</strong>
+                </label>
+
+                <select name="assigned_staff">
+
+                    <option value=""
+                        {% if not complaint.assigned_staff %}selected{% endif %}>
+                        Not Assigned
+                    </option>
+
+                    <option value="Electrical Staff"
+                        {% if complaint.assigned_staff == "Electrical Staff" %}selected{% endif %}>
+                        Electrical Staff
+                    </option>
+
+                    <option value="IT Support"
+                        {% if complaint.assigned_staff == "IT Support" %}selected{% endif %}>
+                        IT Support
+                    </option>
+
+                    <option value="Maintenance Staff"
+                        {% if complaint.assigned_staff == "Maintenance Staff" %}selected{% endif %}>
+                        Maintenance Staff
+                    </option>
+
+                    <option value="Plumbing Staff"
+                        {% if complaint.assigned_staff == "Plumbing Staff" %}selected{% endif %}>
+                        Plumbing Staff
+                    </option>
+
+                </select>
+
+                <br><br>
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+            </form>
+
+            <br>
+
+            <a href="/complaints/{{ complaint.id }}/">
+                <button type="button">
+                    Cancel
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

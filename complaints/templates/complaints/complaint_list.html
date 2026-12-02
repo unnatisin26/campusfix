@@ -1,0 +1,161 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint Tracking - CampusFix</title>
+
+    <link rel="stylesheet" href="{% static 'complaints/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/complaint/">Submit Complaint</a>
+        <a href="/complaints/">View Complaints</a>
+        <a href="/dashboard/">Dashboard</a>
+
+        {% if user.is_authenticated %}
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+        {% endif %}
+    </nav>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Complaint Tracking</h1>
+
+            <p>
+                Search using your Complaint ID, complaint title,
+                or location.
+            </p>
+
+            <form method="GET">
+
+                <label>
+                    <strong>Search Complaint</strong>
+                </label>
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Example: CF-00004, WiFi, Block A"
+                    value="{{ search }}"
+                >
+
+                <br><br>
+
+                <button type="submit">
+                    Search
+                </button>
+
+                <a href="/complaints/">
+                    <button type="button">
+                        Clear
+                    </button>
+                </a>
+
+            </form>
+
+        </div>
+
+
+        {% if complaints %}
+
+            {% for complaint in complaints %}
+
+                <div class="card">
+
+                    <h2>{{ complaint.title }}</h2>
+
+                    <p>
+                        <strong>Complaint ID:</strong>
+
+                        <a href="/complaints/{{ complaint.id }}/">
+                            CF-{{ complaint.id|stringformat:"05d" }}
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ complaint.description }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ complaint.location }}
+                    </p>
+
+                    <p>
+                        <strong>Priority:</strong>
+                        {{ complaint.priority }}
+                    </p>
+
+                    <p class="status">
+
+                        <strong>Status:</strong>
+
+                        {% if complaint.status == "Pending" %}
+                            🟡 Pending
+
+                        {% elif complaint.status == "Assigned" %}
+                            🔵 Assigned
+
+                        {% elif complaint.status == "In Progress" %}
+                            🟠 In Progress
+
+                        {% elif complaint.status == "Resolved" %}
+                            🟢 Resolved
+
+                        {% elif complaint.status == "Closed" %}
+                            ⚫ Closed
+
+                        {% else %}
+                            {{ complaint.status }}
+
+                        {% endif %}
+
+                    </p>
+
+                    <p>
+                        <strong>Assigned Staff:</strong>
+
+                        {% if complaint.assigned_staff %}
+                            {{ complaint.assigned_staff }}
+                        {% else %}
+                            Not Assigned
+                        {% endif %}
+
+                    </p>
+
+                    <p>
+                        <strong>Submitted:</strong>
+                        {{ complaint.created_at }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card">
+
+                <p>
+                    No complaints found for your search.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+    </div>
+
+</body>
+</html>
